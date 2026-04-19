@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deesa Prime - Exclusive Discount Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables for easy theme changing */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --bg-color: #f3f4f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-dark); }
+        
+        /* Modern Sticky Header */
+        header { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 8px;}
+        .logo span { color: var(--accent-color); }
+        
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul li a { color: var(--text-dark); text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 1rem; }
+        nav ul li a:hover { color: var(--primary-color); }
+        
+        /* Gradient Hero Section */
+        .hero { 
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1555529771-835f59bfc50c?auto=format&fit=crop&w=1200&q=80') center/cover; 
+            color: var(--white); 
+            text-align: center; 
+            padding: 6rem 2rem; 
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 700; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin-bottom: 35px; opacity: 0.9; max-width: 600px; margin-inline: auto; }
+        
+        .btn { 
+            background-color: var(--accent-color); 
+            color: var(--white); 
+            padding: 14px 32px; 
+            border: none; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            font-size: 1.1rem; 
+            text-decoration: none; 
+            transition: all 0.3s ease; 
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+        .btn:hover { background-color: #d97706; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6); }
+
+        /* Enhanced Card Grid */
+        .container { padding: 5rem 5%; max-width: 1300px; margin: auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; color: var(--text-dark); margin-bottom: 10px; }
+        .section-header p { color: var(--text-light); font-size: 1.1rem; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
+        
+        /* Modern Card UI */
+        .card { 
+            background: var(--white); 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+            transition: all 0.4s ease; 
+            position: relative;
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); 
+        }
+        .card-img { position: relative; width: 100%; height: 220px; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .card:hover .card-img img { transform: scale(1.08); }
+        
+        .badge { 
+            position: absolute; 
+            top: 15px; 
+            right: 15px; 
+            background: #ef4444; 
+            color: white; 
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .category-icon {
+            position: absolute;
+            bottom: 0px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 4px solid white;
+            z-index: 2;
+        }
+
+        .card-content { padding: 2rem 1.5rem 1.5rem; }
+        .card-content h3 { margin-bottom: 10px; color: var(--text-dark); font-size: 1.3rem; }
+        .card-content p { color: var(--text-light); margin-bottom: 20px; font-size: 0.95rem; line-height: 1.5; }
+        
+        .card-footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-top: 1px solid #e5e7eb; 
+            padding-top: 15px; 
+        }
+        .location { font-size: 0.9rem; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+        .location i { color: var(--primary-color); }
+        
+        footer { background-color: var(--text-dark); color: var(--white); text-align: center; padding: 2rem; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* Mobile menu toggle can be added later */
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fa-solid fa-crown"></i> Deesa <span>Prime</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">હોમ</a></li>
+                <li><a href="#offers">ઓફર્સ</a></li>
+                <li><a href="#">અમારા વિશે</a></li>
+                <li><a href="#" class="btn" style="padding: 8px 20px; font-size: 0.95rem; box-shadow: none;">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>એક કાર્ડ, અનેક ફાયદા!</h1>
+        <p>ડીસાની ટોપ બ્રાન્ડ્સ અને દુકાનોમાં ખરીદી કરો અને મેળવો ફ્લેટ 10% થી 20% સુધીનું ડીસ્કાઉન્ટ. આજે જ પ્રાઇમ મેમ્બર બનો.</p>
+        <a href="#" class="btn"><i class="fa-solid fa-credit-card"></i> ₹299 માં કાર્ડ ખરીદો</a>
+    </section>
+
+    <div class="container" id="offers">
+        <div class="section-header">
+            <h2>અમારા પાર્ટનર સ્ટોર્સ</h2>
+            <p>તમારી મનપસંદ જગ્યાઓ પર બચત કરવાનું શરૂ કરો</p>
+        </div>
+        
+        <div class="grid">
+            
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge">10% OFF</span>
+                    <img src="1.jpeg" alt="Cafe">
+                    <div class="category-icon"><i class="fa-solid fa-burger"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>ધ બર્ગર કાફે</h3>
+                    <p>તમામ પ્રકારના ફાસ્ટ ફૂડ, પીઝા અને કોફીના બિલ પર ઇન્સ્ટન્ટ ડિસ્કાઉન્ટ.</p>
+                    <div class="card-footer">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> એસ.જી. હાઇવે</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge">15% OFF</span>
+                    <img src="2.jpeg" alt="Clothing">
+                    <div class="category-icon"><i class="fa-solid fa-shirt"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>ફેશન હબ મેન્સ વેર</h3>
+                    <p>મેન્સ વેરના લેટેસ્ટ કલેક્શન અને બ્રાન્ડેડ શર્ટ, જીન્સની ખરીદી પર.</p>
+                    <div class="card-footer">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> મુખ્ય બજાર</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge">10% OFF</span>
+                    <img src="3.jpeg" alt="Salon">
+                    <div class="category-icon"><i class="fa-solid fa-scissors"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>સુપર સ્ટાઇલ સલૂન</h3>
+                    <p>પ્રીમિયમ હેર કટ, સ્પા, અને ફુલ ફેસિયલ પેકેજ પર ખાસ ઓફર.</p>
+                    <div class="card-footer">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> ગાયત્રી મંદિર રોડ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge">10% OFF</span>
+                    <img src="4.jpg" alt="Mobile Shop">
+                    <div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>ટેકઝોન મોબાઈલ્સ</h3>
+                    <p>સ્માર્ટવોચ, ઈયરપોડ્સ, કવર અને તમામ મોબાઈલ એસેસરીઝ પર.</p>
+                    <div class="card-footer">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> બસ સ્ટેન્ડ પાસે</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge">20% OFF</span>
+                    <img src="5.jpeg" alt="Gym">
+                    <div class="category-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>ફિટલાઈફ જિમ & સ્પા</h3>
+                    <p>નવા વાર્ષિક અને ૬ મહિનાના જિમ મેમ્બરશીપ પેકેજ પર બચત.</p>
+                    <div class="card-footer">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> હાઇવે રોડ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge">10% OFF</span>
+                    <img src="6.jpeg" alt="Medical">
+                    <div class="category-icon"><i class="fa-solid fa-staff-snake"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>સંજીવની મેડિકલ સ્ટોર</h3>
+                    <p>તમામ પ્રિસ્ક્રિપ્શન દવાઓ અને હેલ્થકેર પ્રોડક્ટ્સની ખરીદી પર.</p>
+                    <div class="card-footer">
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> સિવિલ હોસ્પિટલ પાસે</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Deesa Prime. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
